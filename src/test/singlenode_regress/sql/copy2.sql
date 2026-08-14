@@ -55,16 +55,27 @@ COPY x (xyz) from stdin;
 
 -- redundant options
 COPY x from stdin (format CSV, FORMAT CSV);
+\.
 COPY x from stdin (freeze off, freeze on);
+\.
 COPY x from stdin (delimiter ',', delimiter ',');
+\.
 COPY x from stdin (null ' ', null ' ');
+\.
 COPY x from stdin (header off, header on);
+\.
 COPY x from stdin (quote ':', quote ':');
+\.
 COPY x from stdin (escape ':', escape ':');
+\.
 COPY x from stdin (force_quote (a), force_quote *);
+\.
 COPY x from stdin (force_not_null (a), force_not_null (b));
+\.
 COPY x from stdin (force_null (a), force_null (b));
+\.
 COPY x from stdin (convert_selectively (a), convert_selectively (b));
+\.
 COPY x from stdin (encoding 'sql_ascii', encoding 'sql_ascii');
 
 -- too many columns in column list: should fail
@@ -329,10 +340,12 @@ ROLLBACK;
 -- should fail with "not referenced by COPY" error
 BEGIN;
 COPY forcetest (d, e) FROM STDIN WITH (FORMAT csv, FORCE_NOT_NULL(b));
+\.
 ROLLBACK;
 -- should fail with "not referenced by COPY" error
 BEGIN;
 COPY forcetest (d, e) FROM STDIN WITH (FORMAT csv, FORCE_NULL(b));
+\.
 ROLLBACK;
 \pset null ''
 
